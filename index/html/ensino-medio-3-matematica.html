@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matemática e suas tecnologias - 3º trimestre</title>
+  <link rel="icon" type="image/svg+xml" href="../Images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="stylesheet" href="../css/player.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">HS</div>
+    </div>
+
+    <!-- LoFi Music Player -->
+    <div class="lp" id="lofi-player">
+      <div class="lp-controls">
+        <button class="lp-btn" id="lp-prev" aria-label="Faixa anterior">&#x23EE;</button>
+        <button class="lp-btn" id="lp-playpause" aria-label="Play">&#x25B6;</button>
+        <button class="lp-btn" id="lp-next" aria-label="Próxima faixa">&#x23ED;</button>
+      </div>
+      <div class="lp-info">
+        <span class="lp-title" id="lp-title">Carregando...</span>
+        <span class="lp-artist" id="lp-artist"></span>
+        <div class="lp-progress-row">
+          <span class="lp-time" id="lp-current">0:00</span>
+          <div class="lp-progress" id="lp-progress"><div class="lp-bar" id="lp-bar"></div></div>
+          <span class="lp-time" id="lp-duration">0:00</span>
+        </div>
+      </div>
+      <div class="lp-volume-wrap">
+        <span class="lp-vol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
+        <input type="range" id="lp-volume" min="0" max="100" value="50" aria-label="Volume">
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="../index.html#sobre">Sobre</a>
+      <a href="../index.html#projetos">Projetos</a>
+      <a href="../index.html#contato">Contato</a>
+      <a class="btn" href="ensino-medio.html">Voltar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section page-hero">
+      <p class="eyebrow">3º trimestre</p>
+      <h1>Matemática e suas tecnologias</h1>
+      <p class="lead">Espaço para adicionar as atividades de Matemática e suas tecnologias do terceiro trimestre.</p>
+    </section>
+
+    <section class="section">
+      <!-- ════════ COMO PREENCHER ════════
+
+           Para cada atividade, copie o bloco abaixo (do <div> até o
+           </div> final) e cole DEPOIS deste comentário. Um bloco por
+           atividade: é isso que empilha uma embaixo da outra.
+
+      <div class="grid activity-grid">
+        <article class="activity-card">
+          <div class="activity-content">
+            <div class="pill">Atividade 1</div>
+            <h3>Título da atividade</h3>
+            <p>Descrição do que foi feito.</p>
+            <p>Habilidades: </p>
+            <div class="links">
+              <a href="LINK">Acessar atividade</a>
+            </div>
+          </div>
+          <img class="activity-image" src="../Activity_images/matematica/ARQUIVO.webp" alt="Imagem da atividade" loading="lazy" decoding="async" width="900" height="505">
+        </article>
+      </div>
+
+           A imagem vai em  index/Activity_images/matematica/
+           Sem imagem: apague a linha do img.
+           Mais de um link: repita o <a> dentro de div.links.
+      ════════════════════════════════════ -->
+    </section>
+  </main>
+
+  <footer class="hwf-root" data-wordmark="MATEMÁTICA">
+    <canvas aria-hidden="true"></canvas>
+    <span class="hwf-sr">MATEMÁTICA</span>
+    <div class="hwf-top">
+      <div class="hwf-brand">
+        <strong>Feito por Henrique Sasaki Tannous</strong>
+        <span>©2026 · Matemática · 3º trimestre</span>
+      </div>
+      <nav class="hwf-col" aria-label="Navegar">
+        <h3>Navegar</h3>
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../index.html#sobre">Sobre</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+        </ul>
+      </nav>
+      <nav class="hwf-col" aria-label="Escola">
+        <h3>Escola</h3>
+        <ul>
+          <li><a href="escola.html">Visão geral</a></li>
+          <li><a href="ensino-medio.html">Ensino Médio</a></li>
+          <li><a href="tecnico-desenvolvimento.html">Técnico</a></li>
+        </ul>
+      </nav>
+      <nav class="hwf-col" aria-label="Contato">
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="mailto:henrique.sasaki14@gmail.com">Email</a></li>
+          <li><a href="https://www.instagram.com/henrique_sasaki_/" target="_blank" rel="noreferrer">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/henrique-sasaki-tannous/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hwf-rule">
+      <button type="button" class="hwf-up">Voltar ao topo ↑</button>
+    </div>
+  </footer>
+  <script src="../js/router.js"></script>
+  <script src="../js/player.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/vendor/lenis.min.js"></script>
+  <script src="../js/smooth.js"></script>
+  <script src="../js/parallax.js"></script>
+  <script src="../js/orbital.js"></script>
+  <script src="../js/halftone.js"></script>
+</body>
+
+</html>

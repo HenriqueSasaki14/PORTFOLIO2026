@@ -59,13 +59,13 @@
    Duas cópias do texto (via content: attr(data-text)) piscam por cima do
    original com recortes e deslocamentos. Elas precisam de um fundo opaco
    igual ao da página para mascarar o texto de baixo — daí var(--bg).
-   O ciclo é longo (8s) e os disparos são curtos, para dar um defeito
+   O ciclo é curto (3s) e os disparos são curtos, para dar um defeito
    ocasional em vez de agitação constante. */
 .hero-glitch {
   position: relative;
   display: block;
   color: var(--accent);
-  animation: glitch-tint 6s infinite step-end;
+  animation: glitch-tint 3s infinite step-end;
 }
 
 .hero-glitch::before,
@@ -79,45 +79,45 @@
 }
 
 .hero-glitch::before {
-  animation: glitch-a 6s infinite linear;
+  animation: glitch-a 3s infinite linear;
   z-index: 2;
 }
 
 .hero-glitch::after {
-  animation: glitch-b 6s infinite linear;
+  animation: glitch-b 3s infinite linear;
   z-index: 3;
 }
 
 @keyframes glitch-tint {
-  0%, 47%      { color: var(--accent); text-shadow: none; }
-  47.1%, 48.9% { text-shadow: -2px 0 #5ad6e8, 2px 0 #e85a9a; }
-  49%, 95%     { color: var(--text); text-shadow: none; }
-  95.1%, 96.9% { text-shadow: 2px 0 #5ad6e8, -2px 0 #e85a9a; }
-  97%, 100%    { color: var(--accent); text-shadow: none; }
+  0%, 43%      { color: var(--accent); text-shadow: none; }
+  43.1%, 49.9% { text-shadow: -2px 0 #5ad6e8, 2px 0 #e85a9a; }
+  50%, 91%     { color: var(--text); text-shadow: none; }
+  91.1%, 97.9% { text-shadow: 2px 0 #5ad6e8, -2px 0 #e85a9a; }
+  98%, 100%    { color: var(--accent); text-shadow: none; }
 }
 
 @keyframes glitch-a {
-  0%, 47%      { opacity: 0; transform: translate(0); }
-  47.1%        { opacity: 1; color: #5ad6e8; clip-path: polygon(0 0, 100% 0, 100% 44%, 0 44%); transform: translate(-8px, -4px) skew(14deg); }
-  48%          { color: #e85a9a; clip-path: polygon(0 12%, 100% 4%, 100% 32%, 0 36%); transform: translate(8px, 4px) skew(-14deg); }
-  48.9%        { opacity: 1; }
-  49%, 95%     { opacity: 0; transform: translate(0); }
-  95.1%        { opacity: 1; color: #5ad6e8; clip-path: polygon(0 58%, 100% 54%, 100% 100%, 0 100%); transform: translate(7px, -3px) skew(8deg); }
-  96%          { color: #e85a9a; clip-path: polygon(0 22%, 100% 22%, 100% 100%, 0 78%); transform: translate(-6px, 3px) skew(-8deg); }
-  96.9%        { opacity: 1; }
-  97%, 100%    { opacity: 0; }
+  0%, 43%      { opacity: 0; transform: translate(0); }
+  43.1%        { opacity: 1; color: #5ad6e8; clip-path: polygon(0 0, 100% 0, 100% 44%, 0 44%); transform: translate(-8px, -4px) skew(14deg); }
+  46.5%        { color: #e85a9a; clip-path: polygon(0 12%, 100% 4%, 100% 32%, 0 36%); transform: translate(8px, 4px) skew(-14deg); }
+  49.9%        { opacity: 1; }
+  50%, 91%     { opacity: 0; transform: translate(0); }
+  91.1%        { opacity: 1; color: #5ad6e8; clip-path: polygon(0 58%, 100% 54%, 100% 100%, 0 100%); transform: translate(7px, -3px) skew(8deg); }
+  94.5%        { color: #e85a9a; clip-path: polygon(0 22%, 100% 22%, 100% 100%, 0 78%); transform: translate(-6px, 3px) skew(-8deg); }
+  97.9%        { opacity: 1; }
+  98%, 100%    { opacity: 0; }
 }
 
 @keyframes glitch-b {
-  0%, 47%      { opacity: 0; transform: translate(0); }
-  47.1%        { opacity: 1; color: #b9f27c; clip-path: polygon(0 56%, 100% 56%, 100% 100%, 0 100%); transform: translate(8px, 4px); }
-  48%          { color: #f2705c; clip-path: polygon(0 20%, 100% 20%, 100% 100%, 0 80%); transform: translate(-8px, -4px) skew(9deg); }
-  48.9%        { opacity: 1; }
-  49%, 95%     { opacity: 0; transform: translate(0); }
-  95.1%        { opacity: 1; color: #b9f27c; clip-path: polygon(0 0, 100% 0, 100% 42%, 0 42%); transform: translate(-7px, -4px); }
-  96%          { color: #f2705c; clip-path: polygon(0 8%, 100% 0, 100% 30%, 0 34%); transform: translate(7px, 4px) skew(-12deg); }
-  96.9%        { opacity: 1; }
-  97%, 100%    { opacity: 0; }
+  0%, 43%      { opacity: 0; transform: translate(0); }
+  43.1%        { opacity: 1; color: #b9f27c; clip-path: polygon(0 56%, 100% 56%, 100% 100%, 0 100%); transform: translate(8px, 4px); }
+  46.5%        { color: #f2705c; clip-path: polygon(0 20%, 100% 20%, 100% 100%, 0 80%); transform: translate(-8px, -4px) skew(9deg); }
+  49.9%        { opacity: 1; }
+  50%, 91%     { opacity: 0; transform: translate(0); }
+  91.1%        { opacity: 1; color: #b9f27c; clip-path: polygon(0 0, 100% 0, 100% 42%, 0 42%); transform: translate(-7px, -4px); }
+  94.5%        { color: #f2705c; clip-path: polygon(0 8%, 100% 0, 100% 30%, 0 34%); transform: translate(7px, 4px) skew(-12deg); }
+  97.9%        { opacity: 1; }
+  98%, 100%    { opacity: 0; }
 }
 
 /* ── Nav links — underline animado ── */

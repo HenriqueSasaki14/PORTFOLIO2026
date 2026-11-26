@@ -105,14 +105,20 @@
         <div class="orbital" data-orbital>
           <h2 class="orbital-core">3º <small>trimestre</small></h2>
           <ul class="orbital-nodes">
-            <li class="orbital-node" data-status="pendente" data-desc="Trimestre ainda não iniciado."><span>Humanas</span></li>
-            <li class="orbital-node" data-status="pendente" data-desc="Trimestre ainda não iniciado.">
-              <span title="Matemática e suas tecnologias">Matemática</span>
+            <li class="orbital-node" data-status="andamento" data-desc="Trimestre em andamento.">
+              <a href="ensino-medio-3-humanas.html">Humanas</a>
             </li>
-            <li class="orbital-node" data-status="pendente" data-desc="Trimestre ainda não iniciado.">
-              <span title="Ciências da Natureza">Natureza</span>
+            <li class="orbital-node" data-status="andamento" data-desc="Trimestre em andamento.">
+              <a href="ensino-medio-3-matematica.html"
+                 title="Matemática e suas tecnologias">Matemática</a>
             </li>
-            <li class="orbital-node" data-status="pendente" data-desc="Trimestre ainda não iniciado."><span>Linguagens</span></li>
+            <li class="orbital-node" data-status="andamento" data-desc="Trimestre em andamento.">
+              <a href="ensino-medio-3-natureza.html"
+                 title="Ciências da Natureza">Natureza</a>
+            </li>
+            <li class="orbital-node" data-status="andamento" data-desc="Trimestre em andamento.">
+              <a href="ensino-medio-3-linguagens.html">Linguagens</a>
+            </li>
           </ul>
         </div>
       </div>
@@ -121,8 +127,42 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <p>Feito por Henrique Sasaki Tannous - 2026</p>
+  <footer class="hwf-root" data-wordmark="ENSINO MÉDIO">
+    <canvas aria-hidden="true"></canvas>
+    <span class="hwf-sr">ENSINO MÉDIO</span>
+    <div class="hwf-top">
+      <div class="hwf-brand">
+        <strong>Feito por Henrique Sasaki Tannous</strong>
+        <span>©2026 · Ensino Médio</span>
+      </div>
+      <nav class="hwf-col" aria-label="Navegar">
+        <h3>Navegar</h3>
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../index.html#sobre">Sobre</a></li>
+          <li><a href="../index.html#projetos">Projetos</a></li>
+        </ul>
+      </nav>
+      <nav class="hwf-col" aria-label="Escola">
+        <h3>Escola</h3>
+        <ul>
+          <li><a href="escola.html">Visão geral</a></li>
+          <li><a href="ensino-medio.html">Ensino Médio</a></li>
+          <li><a href="tecnico-desenvolvimento.html">Técnico</a></li>
+        </ul>
+      </nav>
+      <nav class="hwf-col" aria-label="Contato">
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="mailto:henrique.sasaki14@gmail.com">Email</a></li>
+          <li><a href="https://www.instagram.com/henrique_sasaki_/" target="_blank" rel="noreferrer">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/henrique-sasaki-tannous/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hwf-rule">
+      <button type="button" class="hwf-up">Voltar ao topo ↑</button>
+    </div>
   </footer>
   <script src="../js/router.js"></script>
   <script src="../js/player.js"></script>
@@ -131,6 +171,7 @@
   <script src="../js/smooth.js"></script>
   <script src="../js/parallax.js"></script>
   <script src="../js/orbital.js"></script>
+  <script src="../js/halftone.js"></script>
 </body>
 
 </html>

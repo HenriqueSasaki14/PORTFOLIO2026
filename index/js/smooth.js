@@ -22,6 +22,8 @@
     touchMultiplier: 1.6
   });
 
+  window.siteLenis = lenis;   // usado pelo "Voltar ao topo" do footer
+
   (function loop(time) {
     lenis.raf(time);
     requestAnimationFrame(loop);

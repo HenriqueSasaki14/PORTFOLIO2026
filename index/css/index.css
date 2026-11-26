@@ -94,6 +94,16 @@
   transform: translateY(-12%);
 }
 
+/* Com js/halftone.js a palavra vira pontos num canvas; o texto fica
+   transparente, mas continua definindo o tamanho e a posicao. */
+.hpx-word span {
+  position: relative;
+}
+
+.hpx-word span.is-halftone {
+  color: transparent;
+}
+
 .hero-parallax-scrim {
   position: absolute;
   inset: 0;
