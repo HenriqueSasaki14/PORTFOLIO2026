@@ -32,3 +32,20 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Vídeo no lugar da imagem do card; a imagem vira a capa (poster). */
+.activity-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #000;
+}
+
+/* Coluna mais larga que a das imagens, para o vídeo dar para assistir.
+   Abaixo disso vale a coluna única definida em pages.css. */
+@media (min-width: 769px) {
+  .activity-card.video-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  }
+}

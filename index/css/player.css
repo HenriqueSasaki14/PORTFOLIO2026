@@ -216,11 +216,25 @@
   }
 }
 
+/* Telas estreitas: logo e player na primeira linha, links na segunda.
+   Numa linha só o player encolhia e os botões passavam por cima dos links. */
 @media (max-width: 560px) {
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
   .lp {
-    max-width: 120px;
+    flex: 0 0 auto;
+    margin-left: auto;
     padding: 4px 8px;
     gap: 4px;
+  }
+
+  .nav {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
   }
 
   .lp-info,
