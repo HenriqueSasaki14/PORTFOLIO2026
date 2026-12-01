@@ -99,22 +99,23 @@ i.node:last-of-type{display:none}
 .badges .tag{font-size:17px}
 .big{font-size:clamp(40px,5vw,80px);font-weight:800;letter-spacing:-.02em;margin-bottom:26px}
 
+/* tour pelo site: vídeo grande no centro, abrindo do meio */
+.stop.tour{z-index:6}
+.tour .center{grid-column:1/-1;display:grid;justify-items:center;gap:16px;padding:0 24px}
+.media.tourv{width:min(84vw,calc(70vh * 16 / 9));aspect-ratio:16/9;max-height:none;clip-path:inset(50% 0 50% 0 round 18px)}
+.tour.on .media.tourv{clip-path:inset(0 0 0 0 round 18px)}
+.media.tourv video{transform:scale(1.04)}
+.tour .in{transform:translateY(16px)}
+.tour.on .in{transform:none}
+.tour .chip{margin:0}
+.tour .url{color:var(--dim);font-size:clamp(15px,1.1vw,18px)}
+
 /* visão final */
-#overview{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;place-items:center;padding:5vh 24px;pointer-events:none;opacity:0;transition:opacity .8s}
+#overview{position:fixed;inset:0;display:grid;place-items:center;padding:5vh 24px;pointer-events:none;opacity:0;transition:opacity .8s}
 body.overview #overview{opacity:1}
 body.overview #stage{transform:scale(.35);opacity:.12;filter:blur(3px)}
-#overview h3{font-size:clamp(22px,2vw,30px);color:var(--dim);font-weight:600}
-.ov{position:relative;height:100%;width:min(900px,100%)}
-.ov .vline{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(var(--grad));transform:scaleY(0);transform-origin:top;box-shadow:0 0 14px rgba(255,255,255,.3)}
-body.overview .ov .vline{transform:scaleY(1);transition:transform 2s .4s cubic-bezier(.6,0,.2,1)}
-.ov .pt{position:absolute;left:50%;display:flex;align-items:center;gap:14px;transform:translateY(-50%);opacity:0;transition:opacity .5s}
-.ov .pt i{width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 16px var(--ac);margin-left:-7px;flex:none}
-.ov .pt span{font:500 clamp(14px,1.15vw,18px) Inter,sans-serif;white-space:nowrap}
-.ov .pt.lft{flex-direction:row-reverse;left:auto;right:50%}
-.ov .pt.lft i{margin:0 -7px 0 0}
-body.overview .ov .pt{opacity:1;transition-delay:calc(.5s + var(--i) * .17s)}
 .thanks{text-align:center;opacity:0;transform:translateY(20px);transition:all .9s}
-body.overview .thanks{opacity:1;transform:none;transition-delay:2.6s}
+body.overview .thanks{opacity:1;transform:none;transition-delay:.5s}
 .thanks h1{font-size:clamp(44px,6vw,96px);font-weight:800;letter-spacing:-.03em}
 .thanks p{color:var(--dim);margin:8px 0 0}
 
@@ -149,7 +150,7 @@ body.showtimer #timer{display:block}
 <body>
 <canvas id="bg"></canvas>
 <div id="stage"><div id="world"></div></div>
-<div id="overview"><h3>Minha trajetória</h3><div class="ov" id="ov"></div><div class="thanks"><h1>Obrigado.</h1><p>Henrique Sasaki Tannous · henriquesasakiportfolio.netlify.app</p></div></div>
+<div id="overview"><div class="thanks"><h1>Obrigado.</h1><p>Henrique Sasaki Tannous · henriquesasakiportfolio.netlify.app</p></div></div>
 <div id="rail"></div>
 <div id="nav"><button id="bPrev" aria-label="Voltar">↑</button><button id="bNext" aria-label="Avançar">↓</button></div>
 <div id="timer">10:00</div>
@@ -175,6 +176,8 @@ const AREAS = {
   fim:  { nome: 'Fechamento',           cor: '#ffd27a' }
 };
 
+const TOUR = { video: 'Images/TourPortfolio.mp4', velocidade: 1.2 };   /* gravação do site; 1.2 = ~30s */
+
 const NOME = 'Henrique Sasaki Tannous';
 const SUB  = 'Portfólio · 3ª série · Técnico em Desenvolvimento de Sistemas · SESI SENAI';
 
@@ -194,8 +197,8 @@ const FIM = {
   blocos: [
     ['Evoluí em',        'Autonomia e projetos reais'],
     ['Preciso melhorar', 'Gestão do tempo'],
-    ['Próximo passo',    'Estágio e faculdade'],
-    ['Levo comigo',      'Vela + tecnologia']
+    ['Próximo passo',    'Estágio e faculdade de Engenharia de Software'],
+    ['Levo comigo',      'Bagagem técnica e gestão de projetos']
   ]
 };
 
@@ -254,7 +257,7 @@ ATIVIDADES.forEach(a => {
   if (a.area !== last) { STOPS.push({ tipo:'area', area:a.area, n: ATIVIDADES.filter(x => x.area === a.area).length }); last = a.area; }
   STOPS.push({ tipo:'ativ', area:a.area, a });
 });
-STOPS.push({ tipo:'fim', area:'fim' }, { tipo:'final', area:'fim' });
+STOPS.push({ tipo:'fim', area:'fim' }, { tipo:'tour', area:'fim' }, { tipo:'final', area:'fim' });
 
 let side = 0;
 const html = s => {
@@ -276,6 +279,10 @@ const html = s => {
   if (s.tipo === 'fim') return `<div class="half">
       <div class="side l"><div class="beam"></div><h2 class="big in" style="--d:0">${esc(FIM.titulo)}</h2></div>
       <div class="side r"><div class="beam"></div><div class="grid4">${FIM.blocos.map((b, i) => `<div class="in" style="--d:${i + 1}"><b>${esc(b[0])}</b>${esc(b[1])}</div>`).join('')}</div></div></div>`;
+  if (s.tipo === 'tour') return `<div class="center">
+      <span class="chip in" style="--d:0">O portfólio</span>
+      <div class="media tourv" data-img="" data-t="O portfólio"><video muted loop playsinline preload="auto" data-rate="${TOUR.velocidade}" data-restart><source src="${TOUR.video}"><source src="${BASE + TOUR.video}" onerror="vfail(this)"></video><div class="ph">O portfólio</div></div>
+      <p class="url in" style="--d:3">henriquesasakiportfolio.netlify.app</p></div>`;
   if (s.tipo === 'final') return '';
   const a = s.a, mediaLeft = side++ % 2 === 0;
   const media = a.video
@@ -302,14 +309,6 @@ const light = document.getElementById('light'), tail = light.querySelector('.tai
 const rail = document.getElementById('rail');
 rail.innerHTML = STOPS.map(() => '<i></i>').join('');
 const railEls = [...rail.children];
-
-/* visão final: todas as atividades na linha */
-const ov = document.getElementById('ov');
-ov.innerHTML = `<div class="vline"></div>` + ATIVIDADES.map((a, i) => {
-  const y = 4 + i * (92 / (ATIVIDADES.length - 1));
-  return `<div class="pt ${i % 2 ? '' : 'lft'}" style="top:${y}%;--ac:${AREAS[a.area].cor};--i:${i}"><i></i><span>${esc(a.titulo)}</span></div>`;
-}).join('');
-ov.querySelector('.vline').style.setProperty('--grad', 'to bottom,' + ATIVIDADES.map((a, i) => `${AREAS[a.area].cor} ${Math.round(i / (ATIVIDADES.length - 1) * 100)}%`).join(','));
 
 /* layout em pixels */
 let VH = innerHeight;
@@ -347,7 +346,7 @@ function paint() {
 function activate(i) {
   const el = stopEls[i];
   el.classList.add('on');
-  const v = el.querySelector('video'); if (v) { v.muted = true; v.volume = 0; v.play().catch(() => {}); }
+  const v = el.querySelector('video'); if (v) { v.muted = true; v.volume = 0; if (v.hasAttribute('data-restart')) v.currentTime = 0; v.playbackRate = +v.dataset.rate || 1; v.play().catch(() => {}); }
   if (STOPS[i].tipo === 'area' || STOPS[i].tipo === 'fim') burst(3);
   if (STOPS[i].tipo === 'final') document.body.classList.add('overview');
 }
